@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雲端多國貨幣記帳小幫手</title>
+  <style>
+    body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; background: #eef2f3; padding: 20px; margin: 0; }
+    .container { max-width: 500px; margin: 30px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #2c3e50; margin-bottom: 25px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; color: #34495e; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; border: 1px solid #bdc3c7; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+    button { width: 100%; background: #27ae60; color: white; padding: 12px; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background 0.3s; margin-top: 10px; }
+    button:hover { background: #219653; }
+    .result-box { background: #f8f9fa; padding: 15px; border-left: 4px solid #2980b9; margin: 20px 0; border-radius: 0 6px 6px 0; display: none; }
+    .result-box p { margin: 5px 0; color: #2c3e50; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>💰 雲端多國貨幣記帳本</h2>
+  
+  <div class="form-group">
+    <label>消費項目說明</label>
+    <input type="text" id="itemName" placeholder="例如：東京拉麵、亞馬遜網購">
+  </div>
+
+  <div class="form-group">
+    <label>消費類別</label>
+    <select id="category">
+      <option value="餐飲飲食">餐飲飲食</option>
+      <option value="交通出行">交通出行</option>
+      <option value="購物娛樂">購物娛樂</option>
+      <option value="住宿飯店">住宿飯店</option>
+      <option value="其他支出">其他支出</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>選擇外幣幣別</label>
+    <select id="currency" onchange="fetchExchangeRate()">
+      <option value="TWD">新台幣 (TWD)</option>
+      <option value="JPY">日圓 (JPY)</option>
+      <option value="USD">美金 (USD)</option>
+      <option value="EUR">歐元 (EUR)</option>
+      <option value="KRW">韓元 (KRW)</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>輸入外幣金額</label>
+    <input type="number" id="amount" placeholder="請輸入金額" oninput="calculateTWD()">
+  </div>
+
+  <div id="resultBox" class="result-box">
+    <p>ℹ️ 即時匯率：1 <span id="lblCurrency"></span> = <span id="exchangeRate">1</span> TWD</p>
+    <p>🎯 換算台幣：<strong>$ <span id="twdAmount">0</span> 元</strong></p>
+  </div>
+
+  <button onclick="submitExpense()">💾 一鍵存入雲端試算表</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
